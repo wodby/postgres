@@ -4,6 +4,25 @@
   "versions": [
     {
       "version": {
+        "env": "POSTGRES19"
+      },
+      "variants": [
+        {
+          "short": [
+            "{major}"
+          ],
+          "full": "{version}"
+        },
+        {
+          "short": [
+            "{major}-postgis"
+          ],
+          "full": "{version}-postgis"
+        }
+      ]
+    },
+    {
+      "version": {
         "env": "POSTGRES18"
       },
       "variants": [
