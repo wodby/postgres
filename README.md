@@ -25,8 +25,10 @@ Overview:
 
 Supported tags and respective `Dockerfile` links:
 
-- `18`, `latest` [_(Dockerfile)_]
-- `18-postgis`, `postgis` [_(Dockerfile)_]
+- `19`, `latest` [_(Dockerfile)_]
+- `19-postgis`, `postgis` [_(Dockerfile)_]
+- `18` [_(Dockerfile)_]
+- `18-postgis` [_(Dockerfile)_]
 - `17` [_(Dockerfile)_]
 - `17-postgis` [_(Dockerfile)_]
 - `16` [_(Dockerfile)_]
@@ -56,9 +58,17 @@ databases created later through the `create-db` orchestration action.
 
 ## PostGIS Tags
 
-Plain tags (`18`, `17`, and so on) do not include PostGIS.
+Plain tags (`19`, `18`, `17`, and so on) do not include PostGIS.
 
-PostGIS tags (`18-postgis`, `17-postgis`, and so on) bundle PostGIS and default `POSTGRES_DB_EXTENSIONS` to:
+PostGIS tags (`19-postgis`, `18-postgis`, `17-postgis`, and so on) bundle PostGIS and default `POSTGRES_DB_EXTENSIONS` to:
+
+- PostgreSQL 19 (PostGIS 3.7):
+
+```bash
+postgis,postgis_raster,postgis_sfcgal,fuzzystrmatch,postgis_topology
+```
+
+- PostgreSQL 14–18 (PostGIS 3.5–3.6):
 
 ```bash
 postgis,postgis_raster,postgis_sfcgal,fuzzystrmatch,address_standardizer,address_standardizer_data_us,postgis_tiger_geocoder,postgis_topology

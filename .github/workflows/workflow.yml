@@ -17,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  POSTGRES19: '19.0'
   POSTGRES18: '18.7'
   POSTGRES17: '17.12'
   POSTGRES16: '16.16'
@@ -34,8 +35,10 @@ jobs:
         run: |
           cat << 'EOF' > versions.json
           [
-            {"key": "postgres18", "version": "${{ env.POSTGRES18 }}", "latest": "latest", "latest_major": "1", "with_postgis": "0", "tag_suffix": ""},
-            {"key": "postgres18-postgis", "version": "${{ env.POSTGRES18 }}", "latest": "postgis", "latest_major": "1", "with_postgis": "1", "tag_suffix": "-postgis"},
+            {"key": "postgres19", "version": "${{ env.POSTGRES19 }}", "latest": "latest", "latest_major": "1", "with_postgis": "0", "tag_suffix": ""},
+            {"key": "postgres19-postgis", "version": "${{ env.POSTGRES19 }}", "latest": "postgis", "latest_major": "1", "with_postgis": "1", "tag_suffix": "-postgis"},
+            {"key": "postgres18", "version": "${{ env.POSTGRES18 }}", "latest": "", "latest_major": "1", "with_postgis": "0", "tag_suffix": ""},
+            {"key": "postgres18-postgis", "version": "${{ env.POSTGRES18 }}", "latest": "", "latest_major": "1", "with_postgis": "1", "tag_suffix": "-postgis"},
             {"key": "postgres17", "version": "${{ env.POSTGRES17 }}", "latest": "", "latest_major": "1", "with_postgis": "0", "tag_suffix": ""},
             {"key": "postgres17-postgis", "version": "${{ env.POSTGRES17 }}", "latest": "", "latest_major": "1", "with_postgis": "1", "tag_suffix": "-postgis"},
             {"key": "postgres16", "version": "${{ env.POSTGRES16 }}", "latest": "", "latest_major": "1", "with_postgis": "0", "tag_suffix": ""},

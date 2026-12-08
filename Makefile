@@ -3,7 +3,7 @@
 # Accept legacy build arguments during the image revision transition.
 IMAGE_REVISION ?= $(STABILITY_TAG)
 
-POSTGRES_VER ?= 18.7
+POSTGRES_VER ?= 19.0
 WITH_POSTGIS ?= 0
 
 PGVECTOR_VERSION ?= 0.8.6
@@ -27,6 +27,12 @@ endif
 ifeq ($(POSTGRES_MAJOR_VER),18)
 POSTGIS_VERSION ?= 3.6.4
 POSTGIS_SHA256 ?= 4f80e1a4d227f088ae818f79180debd5894c075615823e0f556f73479cf1f200
+endif
+
+ifeq ($(POSTGRES_MAJOR_VER),19)
+POSTGIS_VERSION ?= 3.7.0
+POSTGIS_SHA256 ?= 306d68a115b88c59d9ffbd134b28fd1b0eccb7b0dabcbb5df2dc0b009d9de848
+POSTGIS_DEFAULT_EXTENSIONS = postgis,postgis_raster,postgis_sfcgal,fuzzystrmatch,postgis_topology
 endif
 
 ifndef POSTGIS_VERSION

@@ -44,6 +44,7 @@ RUN set -ex; \
         apk add --no-cache \
             gdal \
             geos \
+            gmp \
             json-c \
             libstdc++ \
             pcre2 \
@@ -61,6 +62,7 @@ RUN set -ex; \
             geos-dev \
             gettext-dev \
             git \
+            gmp-dev \
             json-c-dev \
             libtool \
             libxml2-dev \
@@ -87,14 +89,9 @@ RUN set -ex; \
         chown -R postgres:postgres /tmp/postgis-smoke; \
         su postgres -c 'pg_ctl -D /tmp/postgis-smoke init'; \
         su postgres -c 'pg_ctl -D /tmp/postgis-smoke -l /tmp/postgis.log -o "-F" start'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS postgis;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS postgis_raster;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS postgis_sfcgal;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS fuzzystrmatch;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS address_standardizer;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS address_standardizer_data_us;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS postgis_tiger_geocoder;"'; \
-        su postgres -c 'psql -c "CREATE EXTENSION IF NOT EXISTS postgis_topology;"'; \
+        for ext in $(echo "${POSTGRES_DB_EXTENSIONS_DEFAULT}" | tr ',' ' '); do \
+            su postgres -c "psql -c \"CREATE EXTENSION IF NOT EXISTS ${ext};\""; \
+        done; \
         su postgres -c 'psql -tAc "SELECT PostGIS_Full_Version();"' >/tmp/postgis-version.txt; \
         su postgres -c 'pg_ctl -D /tmp/postgis-smoke --mode=immediate stop'; \
         rm -rf /tmp/postgis-smoke /tmp/postgis.log /usr/src/postgis /tmp/postgis-version.txt; \

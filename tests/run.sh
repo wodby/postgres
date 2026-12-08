@@ -45,16 +45,12 @@ fi
 
 required_extensions=(pg_trgm)
 if [[ "${TEST_POSTGIS}" == "1" ]]; then
-	required_extensions+=(
-		postgis
-		postgis_raster
-		postgis_sfcgal
-		fuzzystrmatch
-		address_standardizer
-		address_standardizer_data_us
-		postgis_tiger_geocoder
-		postgis_topology
-	)
+	IFS=',' read -r -a default_postgis_extensions <<< "${image_default_extensions}"
+	if [[ "${#default_postgis_extensions[@]}" -eq 0 ]]; then
+		echo "PostGIS image must declare default POSTGRES_DB_EXTENSIONS" >&2
+		exit 1
+	fi
+	required_extensions+=("${default_postgis_extensions[@]}")
 fi
 if [[ "${TEST_PGVECTOR}" == "1" ]]; then
 	required_extensions+=(pg_stat_statements pgcrypto vector)
@@ -141,8 +137,12 @@ if [[ "${TEST_POSTGIS}" == "1" ]]; then
 	postgres make query-silent query='SELECT postgis_raster_lib_version()' >/dev/null
 	postgres make query-silent query='SELECT postgis_sfcgal_version()' >/dev/null
 	[ "$(postgres make query-silent query="${topology_query}")" = 't' ]
-	[ "$(postgres make query-silent query='SELECT COUNT(*) > 0 FROM tiger.pagc_rules')" = 't' ]
-	[ "$(postgres make query-silent query='SELECT COUNT(*) > 0 FROM public.us_lex')" = 't' ]
+	if printf '%s\n' "${required_extensions[@]}" | grep -qx postgis_tiger_geocoder; then
+		[ "$(postgres make query-silent query='SELECT COUNT(*) > 0 FROM tiger.pagc_rules')" = 't' ]
+	fi
+	if printf '%s\n' "${required_extensions[@]}" | grep -qx address_standardizer_data_us; then
+		[ "$(postgres make query-silent query='SELECT COUNT(*) > 0 FROM public.us_lex')" = 't' ]
+	fi
 	echo "OK"
 fi
 
